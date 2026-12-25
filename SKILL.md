@@ -36,6 +36,18 @@ Stay in the current chat when:
 4. **Tell the user in the original chat in one line**: which side chat was opened and that the project continues there. Keep it to one line; do not bury the user in process detail.
 5. **Continue the project in the side chat.** Its discussion, background tasks, and results belong there. Results return to the chat they were dispatched from, so dispatch project work from the project chat. If the user prefers to stay in the main chat, use router mode below instead of asking them to switch.
 
+## Bootstrap: install it, then organize the existing history
+
+Most users install this skill after the main chat is already a mess. Do not wait for new projects only — offer, or when the user asks, run a one-time history cleanup:
+
+1. **Read what you can actually access**: the main chat history, existing side chats, long-term memory, tracked goals/projects, and project files or spaces. Say plainly which sources you could and could not read; never claim you read history you cannot access.
+2. **Inventory first, open later.** Cluster the history into projects and produce a short list: project name, status (active / waiting on user / done / stale), last activity, key decisions, open threads, file locations. Merge duplicates and split mixed topics. Mark uncertain groupings as uncertain instead of guessing.
+3. **Show the inventory to the user before opening a pile of chats.** One confirmation on the list prevents ten wrong side chats. The user can merge, rename, drop, or park projects at this step.
+4. **Create the registry and the side chats.** For each confirmed active project, open or reuse its side chat and seed it with the handoff summary built from history (template below). Done or stale projects go in the registry as archived notes only — do not open chats for them unless the user asks.
+5. **Originals stay put.** History cleanup copies summaries into project chats; it does not move, delete, or rewrite the original main chat. Tell the user this, so nothing feels lost.
+6. **Mind the cost.** Reading months of history is the expensive step. Prefer memory, indexes, and summaries over re-reading every message; read raw history in chunks only where the inventory is unclear. If the history is huge, do the inventory in batches and report progress.
+7. **Finish with a map, not a dump.** Report back: how many projects found, which side chats were created or reused, what is waiting on the user, and what was left unclassified. From then on, router mode keeps it organized.
+
 ## Router mode: the user stays in the main chat
 
 The best experience for many users: they keep talking in the main chat, and the assistant acts as a dispatcher. The main chat is the front desk; each side chat is a project workshop.
