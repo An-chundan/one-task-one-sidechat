@@ -95,6 +95,18 @@ Long-term memory prevents re-asking, but an ever-growing memory file loaded into
 4. **Slim before it hurts.** Review when the main memory file grows past what can be scanned at a glance, when the assistant starts quoting stale entries, or on the same cadence as chat rotation. Show the user what will move where before a big slimming; nothing is deleted, detail moves to topic files and stays searchable.
 5. **Read relevant chapters only.** For a task, load the main memory plus the topic file for that project — not every topic file. Memory that is not loaded cannot distract; memory that is needed must be looked up, not recalled from a summary.
 
+## Skill slimming: archive skills, but keep an index and check it before acting
+
+Too many installed skills loaded into every conversation degrade the assistant the same way long chats and bloated memory do. Slimming them is right — but the real risk is not that an archived skill is gone, it is that the assistant never realizes the moment called for it and answers from scratch instead of looking. Archiving without an index trades one failure for another.
+
+1. **Archive, never delete.** Moving a rarely used skill out of the always-loaded set keeps it recoverable. Deleting it to save space destroys the option.
+2. **Keep a small archive index** that stays loaded (or is always read first): one line per archived skill — name, what it is for in plain words, trigger situations/keywords, and where it lives / how to reinstall it. The index is tiny; it does not drag context the way full skill bodies do.
+3. **Check the index before acting, every time.** Before dispatching a project task, starting multi-step work, or answering a domain question, scan the archive index (and the installed list) for a match. This check is part of routing, not an optional extra: classify the message, check the registry, check the skill index, then act.
+4. **On a match, restore before working.** Reinstall/reload the archived skill, read its current instructions, and follow them. Do not improvise a workflow the archived skill already defines, and do not claim the skill was used if it was not actually loaded.
+5. **No match anywhere:** search the home library, then open source (see Self-upgrade loop), vet and audit before installing. If nothing suitable exists, say plainly what is missing instead of bluffing.
+6. **Keep the index current.** Archiving, restoring, installing, or rejecting a skill updates its index line in the same step. A stale index is the same failure as no index: the skill exists but is never found.
+7. **Frequently restored skills come back.** If an archived skill gets restored repeatedly, it belongs in the always-loaded set; swap out something colder instead of re-archiving it each time.
+
 ## The ledger: one line per project, single source of truth
 
 The registry is not just an anti-duplicate list. Upgrade it into a ledger — the one authoritative record of every project's state, so status never has to be reconstructed from chat memory.
