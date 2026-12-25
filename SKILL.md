@@ -85,6 +85,16 @@ Projects are not the only load. Weeks of small talk in the main chat degrade it 
 5. **The main chat rotates on the same schedule as project chats** (see Compression rotation): count its compressions in the ledger, warn at 5, rotate at 8, and rotate early on symptoms. Rotation carries the ledger, open projects, and waiting-on-user items into a fresh main chat; the old main chat is kept, never deleted. Chitchat history is not carried over — only memory points are.
 6. **Self-check and propose rotation proactively.** When the degradation self-check below starts hitting (re-asking, wrong target, thin replies), say so and propose rotating the main chat — do not wait for the user to say it feels dumber.
 
+## Memory slimming: long-term memory also degrades the assistant
+
+Long-term memory prevents re-asking, but an ever-growing memory file loaded into every conversation causes the same degradation as a long chat: stale facts compete with current ones, and irrelevant detail crowds out the point. Slim it on a schedule, like rotating chats.
+
+1. **Layer it.** The main memory file holds only durable preferences, identity facts, hard limits, and currently open commitments — the things needed in almost every conversation. Project detail, histories, file inventories, and finished-work records live in topic/project files that are read only when that topic comes up. The main file points to them; it does not duplicate them.
+2. **One point per entry, no transcripts.** Record the fact, preference, or decision and its date/source. Do not store conversation流水, reasoning, or superseded proposals. If an entry needs a paragraph of history to make sense, the history belongs in a topic file and the main entry is one line plus a pointer.
+3. **Finished and stale entries leave the main file.** Completed projects become one ledger line (done, outcome, do-not-repeat) plus detail in their topic file. Expired states (old quotas, past deadlines, superseded versions) are corrected or archived, never left to be quoted as current. Wrong memory is worse than no memory: when a fact changes, update the entry instead of appending a contradiction.
+4. **Slim before it hurts.** Review when the main memory file grows past what can be scanned at a glance, when the assistant starts quoting stale entries, or on the same cadence as chat rotation. Show the user what will move where before a big slimming; nothing is deleted, detail moves to topic files and stays searchable.
+5. **Read relevant chapters only.** For a task, load the main memory plus the topic file for that project — not every topic file. Memory that is not loaded cannot distract; memory that is needed must be looked up, not recalled from a summary.
+
 ## The ledger: one line per project, single source of truth
 
 The registry is not just an anti-duplicate list. Upgrade it into a ledger — the one authoritative record of every project's state, so status never has to be reconstructed from chat memory.
