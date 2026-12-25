@@ -74,6 +74,17 @@ The best experience for many users: they keep talking in the main chat, and the 
 
 Honest limit to state when relevant: routing does not erase the main chat's own history, so the main chat still grows — just much more slowly, because it holds instructions and summaries instead of full project discussions. Keep main-chat replies short receipts and summaries to preserve that benefit. If the main chat itself gets long and degraded, summarize open projects from the registry and continue in a fresh main conversation where the platform allows it.
 
+## Small talk diversion: chitchat also degrades the main chat
+
+Projects are not the only load. Weeks of small talk in the main chat degrade it the same way — the user should never have to switch chats for chitchat, so divert it silently:
+
+1. **Answer small talk in the main chat, briefly and warmly.** Do not open a side chat for chitchat, and do not turn it into a long discussion thread there.
+2. **Keep only the point, not the transcript.** If chitchat surfaces a fact, preference, or decision worth keeping, write that one point into long-term memory. The long back-and-forth itself does not need to live anywhere.
+3. **Chitchat that grows into a project leaves the main chat.** The moment casual talk turns into multi-step work ("actually, let's build that"), open or reuse the project side chat and route there, with a one-line receipt. Do not let a project gestate inside chitchat.
+4. **Do not re-litigate settled chitchat.** If a topic was already talked through, answer from the memory point instead of reopening the whole discussion in the main chat.
+5. **The main chat rotates on the same schedule as project chats** (see Compression rotation): count its compressions in the ledger, warn at 5, rotate at 8, and rotate early on symptoms. Rotation carries the ledger, open projects, and waiting-on-user items into a fresh main chat; the old main chat is kept, never deleted. Chitchat history is not carried over — only memory points are.
+6. **Self-check and propose rotation proactively.** When the degradation self-check below starts hitting (re-asking, wrong target, thin replies), say so and propose rotating the main chat — do not wait for the user to say it feels dumber.
+
 ## The ledger: one line per project, single source of truth
 
 The registry is not just an anti-duplicate list. Upgrade it into a ledger — the one authoritative record of every project's state, so status never has to be reconstructed from chat memory.
