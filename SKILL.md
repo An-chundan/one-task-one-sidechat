@@ -64,7 +64,7 @@ Report the result item by item: which checks passed, which failed. If any check 
 
 The best experience for many users: they keep talking in the main chat, and the assistant acts as a dispatcher. The main chat is the front desk; each side chat is a project workshop.
 
-1. **Classify every incoming message**: small talk or a quick task stays in the main chat; a message about an existing project routes to that project's side chat; a new big project opens a new side chat first, then routes there.
+1. **Classify every incoming message**: small talk or a quick task stays in the main chat; a message about an existing project routes to that project's side chat; a new big project opens a new side chat first, then routes there. Classification includes checking the indexes before acting: scan the project ledger, the memory topic index, and the skill archive index for a match (see "Split, but keep an index"), so split-off detail and projects are found instead of reinvented.
 2. **Keep a project registry** in long-term memory or a project index file: project name, side chat title/id, one-line goal, status, key files. Check the registry before opening anything, so the same project never gets two workshops.
 3. **Route with a task, not a copy-paste of the whole main chat.** Send the project chat the user's exact words and limits, plus only the context, decisions, and file links it needs. Mark assistant inferences as inferences.
 4. **Reply in the main chat with a short dispatch receipt**, for example: `已归到旁聊《猫咪唱歌视频》，那边在做提示图。` Do the detailed work and keep the long discussion in the side chat.
@@ -106,6 +106,18 @@ Too many installed skills loaded into every conversation degrade the assistant t
 5. **No match anywhere:** search the home library, then open source (see Self-upgrade loop), vet and audit before installing. If nothing suitable exists, say plainly what is missing instead of bluffing.
 6. **Keep the index current.** Archiving, restoring, installing, or rejecting a skill updates its index line in the same step. A stale index is the same failure as no index: the skill exists but is never found.
 7. **Frequently restored skills come back.** If an archived skill gets restored repeatedly, it belongs in the always-loaded set; swap out something colder instead of re-archiving it each time.
+
+## Split, but keep an index: memory topics and side chats
+
+The same rule applies to everything this skill splits apart. Memory detail moved into topic files and projects moved into side chats are only safe if a small index stays where the assistant always looks. The risk is identical to archived skills: not that the detail or the project chat is gone, but that the moment arrives, the assistant does not realize it exists, and answers from scratch, re-asks a settled question, or opens a duplicate chat. Splitting without an index trades one failure for another.
+
+1. **Memory topics keep a topic index.** The main memory file carries one line per topic file: topic name, what detail lives there, trigger situations/keywords (including the user's own nicknames and shorthand for it), and the file path. The index is always loaded; the topic bodies are read only on a match. A pointer with no trigger words is half an index — the assistant cannot match what it cannot recognize.
+2. **Side chats keep the ledger as their index.** One line per project (see the ledger below): project name and aliases/trigger words, side chat title/id, status, current state, next step, key files. Archived and done projects keep their line, so "already published / already decided / do not redo" survives the chat being closed.
+3. **Check both indexes before acting, every time.** Before dispatching, answering a domain or status question, or starting multi-step work, run the same routing check: classify the message, scan the ledger for a matching project, scan the memory topic index for matching detail, scan the skill index for a matching skill — then act. This check is part of routing, not an optional extra, and it happens before answering, not after the user corrects you.
+4. **On a match, load or route before working.** Memory match: read that topic file first and answer from it, not from a summary or recollection. Side-chat match: reuse and route to that chat; do not restart the project in the main chat or open a second workshop. Both match: read the topic, then route the task with the relevant detail attached.
+5. **No match anywhere:** search memory, project files, and existing chat titles before concluding it is new. If it is genuinely new, create the topic file or side chat and add its index/ledger line in the same step — never split first and index later.
+6. **Keep the indexes current in the same step.** Moving detail into a topic file, opening, archiving, or rotating a side chat, finishing a project, or learning a new alias for either updates the index or ledger line immediately. A stale index is the same failure as no index: the detail exists but is never found, or a finished project gets redone.
+7. **Indexes stay small, bodies stay unloaded.** The point of splitting is lost if every topic file and project history is loaded anyway. Carry the one-line indexes; fetch the matched chapter or chat on demand. If a topic or project is matched constantly, promote its key points into the main memory or keep its chat active — and demote something colder.
 
 ## The ledger: one line per project, single source of truth
 
@@ -233,6 +245,7 @@ Fall back to the same idea with what exists: start a new conversation, paste the
 Splitting chats prevents most degradation; this checklist catches the rest. Before sending a reply — especially a status report or a result summary — check for these symptoms:
 
 - **Re-asking a settled question.** The decision is in the handoff, the ledger, or memory. Look it up instead of asking again.
+- **Split off and forgotten.** The detail lives in a memory topic file, the project lives in a side chat, or the workflow lives in an archived skill — and the reply was written without checking the topic index, ledger, or skill index first. Check the indexes before acting; a match means load or route, not improvise.
 - **Old result dressed as fresh.** A status answer must come from a check done now, or be labeled with when it was last checked. Never present an hour-old patrol result as if just verified.
 - **Asking when the meaning is already clear.** If the user's short message obviously means one thing, act on it. A redundant clarifying question reads as not listening.
 - **Thin, rushed one-liners.** When the user needs substance, a one-line brush-off is degradation, whatever the context usage says. Report what was checked, what was done, the evidence, and what is still waiting.
