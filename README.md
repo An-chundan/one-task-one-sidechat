@@ -1,0 +1,38 @@
+# One Task, One Side Chat（一事一旁聊）
+
+一个给 AI 助手用的技能：对话里一旦出现大项目，助手自己判断、自动开一个旁聊（侧聊）单独推进，把目标、限制、已定的事、已做完的、待办和文件位置整理成交接摘要放进去，原对话只留一句话告知。简单小事留在当前对话，不打断用户。
+
+解决的问题：一个对话聊几个月、混着十几件事，助手开始重复、抓错重点、回复变敷衍——俗称「降智」。一事一聊，上下文干净，决定和文件不丢。
+
+## 核心规则
+
+- **自动开**：多步骤、长期推进、涉及多个文件/空间、反复迭代审片、或与当前话题无关的大项目，助手直接开旁聊，不等用户想起来。
+- **一事一聊**：一个项目一个旁聊，标题写项目名；已有同项目旁聊就复用，不重复开。
+- **干净交接**：新旁聊用 fresh 上下文，不 fork 整段历史；第一条是交接摘要（目标、背景、用户原话与限制、已定、已做、待办、等用户的事、不要做）。
+- **主聊当总台（路由模式）**：人可以一直留在主聊里说话，Muse 自动识别这句属于哪个项目，归到对应旁聊去做，主聊只回一句派活回执；做完把结果摘要带回主聊，细节和文件留在旁聊。归类拿不准时才问一句，归错了就改并更新项目登记表。
+- **结果回原处**：从哪个对话派的任务，结果回哪个对话；主对话留着收日常派活和定时任务结果。
+- **聊久了换新**：旁聊开始重复、混话题，就写新交接摘要开新旁聊。
+- **不打断小事**：简单问题和单步操作留在当前对话；用户说不用开旁聊，听用户的。
+- **隐私**：交接摘要只放项目需要的东西，密钥、验证码、卡信息永不进摘要。
+
+完整规则见 [SKILL.md](SKILL.md)，测试用例见 [evals/evals.json](evals/evals.json)。
+
+## 安装
+
+把整个 `one-task-one-sidechat/` 文件夹放进你的助手技能目录即可。例如 Muse 自定义技能目录：
+
+```
+~/workspace/custom-skills/one-task-one-sidechat/SKILL.md
+```
+
+其他支持 Agent Skills 格式（带 `name` / `description` frontmatter 的 `SKILL.md`）的助手同理，放进它自己的技能目录。没有旁聊功能的平台也能用：技能里写了退化方案——新开对话加交接摘要，再维护一个 `PROJECT.md`。
+
+装好后不用喊口令：正常聊天，遇到大项目助手会自己开旁聊并告诉你。想验证效果，可以试着在日常对话里突然派一个多步骤项目，看它是否自动开旁聊并带上交接摘要。
+
+## English summary
+
+An Agent Skill that keeps one substantial project in one dedicated side chat. The assistant detects large, multi-step, long-running, or unrelated work on its own, opens a fresh side chat named after the project, seeds it with a handoff summary (goal, constraints in the user's own words, decisions, done, next steps, file locations), and continues there — while simple questions stay in the current chat and scheduled-task results keep returning to the main chat.
+
+## License
+
+MIT，见 [LICENSE](LICENSE)。
