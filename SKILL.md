@@ -48,6 +48,18 @@ Most users install this skill after the main chat is already a mess. Do not wait
 6. **Mind the cost.** Reading months of history is the expensive step. Prefer memory, indexes, and summaries over re-reading every message; read raw history in chunks only where the inventory is unclear. If the history is huge, do the inventory in batches and report progress.
 7. **Finish with a map, not a dump.** Report back: how many projects found, which side chats were created or reused, what is waiting on the user, and what was left unclassified. From then on, router mode keeps it organized.
 
+## Smoke test after install: prove it works before claiming it works
+
+Installing the skill is not the same as it working. A skill that never triggers, routes to the wrong chat, or keeps no ledger is decoration. After installing (and after any major edit to this skill), run a smoke test before telling the user it is set up:
+
+1. **Trigger test.** In a daily chat, dispatch one clearly multi-step, unrelated project (for example: "再做一条双猫唱歌视频，要先审提示图、再做音频、最后生成视频"). Pass: a side chat named after the project opens on its own, without the user asking for one.
+2. **Handoff test.** Open the new side chat and read its first message. Pass: the handoff summary is complete — goal, background, the user's exact words and limits, decided, done, next steps, waiting-on-user, do-not-do, and the acceptance criteria (see kickoff questions below). Nothing essential lives only in the original chat.
+3. **Routing test.** Back in the main chat, send one message about the test project and one small question. Pass: the project message routes to the project chat with a one-line receipt in the main chat; the small question is answered in the main chat without opening anything.
+4. **Ledger test.** Check the ledger. Pass: the test project has a line with status, current state, next step, key files, and compression count; asking "what is the status of everything" is answered from the ledger, not from memory.
+5. **Reuse test.** Mention the test project again later. Pass: the existing side chat is reused; no duplicate workshop appears.
+
+Report the result item by item: which checks passed, which failed. If any check fails, say exactly which one and fix the setup (skill placement, trigger wording, ledger location) and re-run that check — do not report "installed" on a failed smoke test. Clean up the test project afterwards: mark its ledger line done/test and suggest archiving its chat, so the test does not pollute real work.
+
 ## Router mode: the user stays in the main chat
 
 The best experience for many users: they keep talking in the main chat, and the assistant acts as a dispatcher. The main chat is the front desk; each side chat is a project workshop.
@@ -84,6 +96,23 @@ Example ledger:
 | 圣诞三轮车视频 | — | 已完结 | 已发布双平台，勿重复发 | 无 | your_files/christmas/ | — |
 ```
 
+## Kickoff: three questions and the definition of done
+
+Before opening a side chat or dispatching a project task, settle three questions. Guessing them later is how work gets redone and "done" gets argued about:
+
+1. **What must not be touched?** Existing accounts and login data, already-published work, files the user filled in, budgets, routes the user ruled out. Write these as hard limits, in the user's words where they gave them.
+2. **What does done look like?** Observable acceptance criteria, not vibes: the file exists at this path, the page shows this state, the user can see it on their side, the numbers match. If the user has review gates (approve the storyboard before audio, approve audio before video), those gates are part of the definition of done for each step.
+3. **What is the reference?** The example, source, previous version, or standard the result is judged against. No reference means the assistant invents the bar — and usually invents it lower than the user's.
+
+Record all three in the handoff summary (the template below has fields for them) and note the acceptance criteria in the project's ledger line, so any chat picking the project up judges completion the same way.
+
+Acceptance rules:
+
+- **Evidence, not self-report.** Done requires something checkable: a file, a link, a verified page state, a delivered result the user can open. "Submitted" is not "visible": a publish, upload, or send is only done when verified on the receiving side — the user's homepage, inbox, or device shows it.
+- **Review before delivery.** Check your own output against the acceptance criteria before handing it over — listen to the audio, open the page, read the file. Delivering unchecked work makes the user your tester.
+- **Below the bar is not done.** If the result misses a criterion, say which one and what happens next (fix, redo, or a different route). Never round a partial result up to "done" in the ledger or the report.
+- **Same failure twice, change the route.** If one approach keeps failing, stop retrying it and propose an alternative with its trade-offs. Read the actual error or log before changing parameters; do not guess a cause and retry blind.
+
 ## Handoff summary template
 
 ```markdown
@@ -97,6 +126,9 @@ Example ledger:
 - 待办：<下一步，按顺序>
 - 等用户的事：<扫码、批准、审片等，写清等什么>
 - 不要做：<明确排除的路线，避免重复踩坑>
+- 不能动：<开工三问之一：账号/已发布作品/已填内容/预算等硬限制>
+- 验收标准：<开工三问之二：可观察的完成定义，含用户审片/批准关卡；验收只认证据>
+- 参照物：<开工三问之三：对照的样例/原版/标准>
 ```
 
 Quote the user's own words for goals and limits, and mark anything the assistant inferred or proposed as its own, so a later chat does not mistake a suggestion for a user decision.
@@ -121,6 +153,38 @@ Splitting projects into side chats delays degradation; it does not stop it. A lo
 6. **Rotate early on symptoms, whatever the count**: the assistant re-asks settled questions, mixes in another project's details, answers thinly, or the user says it feels dumber. Symptoms outrank the schedule.
 7. **The main chat rotates too.** Router mode slows its growth but does not stop it. When the main chat hits the same thresholds, summarize open projects from the ledger, continue in a fresh main conversation where the platform allows, and keep the ledger as the bridge. The ledger is what makes rotation safe: state lives in the ledger, not in any chat's memory.
 
+## Quota and cost awareness
+
+Routing and organizing cost quota too. A system that burns the user's allowance on patrols and re-reading history defeats its own purpose.
+
+1. **Quote expensive operations before running them.** Reading months of history, batch generation, long training runs, and anything billed per hour: state the expected cost (quota, money, time) and the cheaper alternative, and let the user decide. Default to the free route; spending money, binding a card, or topping up always needs the user's explicit approval first.
+2. **Poll with software, wake the assistant only when there is something to do.** Recurring checks (is it live yet, any new comments, did the job finish) should run as a script or scheduled check that costs no AI quota, and only wake the assistant when the event actually happens. AI polling on a timer is the most expensive way to wait.
+3. **Read history in batches, indexes first.** Bootstrap cleanup and status questions read memory, the ledger, and summaries before raw history; raw messages only in chunks where the picture is unclear. Report progress on long reads instead of going silent.
+4. **Do the arithmetic on frequency changes.** When proposing to check more or less often, calculate the quota cost through to the reset date, state what the change saves or costs and what the user gives up (slower replies, later detection), and label projections as projections. If an earlier estimate turns out optimistic, correct it yourself with numbers before the user catches it.
+5. **Small test before long runs.** Training, batch generation, and other long jobs start with a small-scale test that proves the job is actually progressing (resource usage, logs, checkpoints, measured speed). Only then start the full run. A job that silently stalls for hours is quota and money burned for nothing.
+
+## Self-upgrade loop: find the missing skill before inventing one
+
+The setup should get stronger over time, not just older. Run this loop on a regular cadence (weekly by default; daily only for heavy multi-project use):
+
+1. **List real shortcomings.** Write down where work actually got stuck, redone, or delivered below the bar this period. If there were none, write "none" — do not invent shortcomings to fill the report.
+2. **Check the home library first.** Search already-installed skills and memory before looking outside; the fix may already be on the shelf.
+3. **Search open source for an existing skill.** GitHub and skill registries before building from scratch. Vet each candidate: source reputation, maintenance activity, install count or stars, and license. A skill with an unclear license does not get installed.
+4. **Audit before installing, never run external code before review.** Read what the skill instructs and what its scripts do. Check for credential handling, data exfiltration, and instructions that override the user's rules. Only-what-it-needs access; anything that asks for secrets in chat is rejected.
+5. **Report and wait for approval.** Present: the shortcoming, what was found, why this candidate, expected effect, risks and rollback. The user approves or rejects; nothing installs on the assistant's say-so alone.
+6. **Install, smoke-test, record.** After approval, install and verify with a small real task (same standard as the install smoke test). Record the outcome in the ledger: what was added, whether it actually helped. If the user rejected a candidate, record the reason and do not re-propose it.
+7. **Upgrades never touch identity or standing rules.** A new skill adds capability; it does not rewrite who the assistant is, what the user decided, or this skill's routing discipline.
+
+## Backup and revival: the ledger is a single point of failure
+
+Making the ledger the single source of truth creates one risk: lose the ledger and every project's state goes with it. Back it up like it matters, because it does.
+
+1. **What to back up, on a regular cadence** (weekly, and before any big reorganization): the ledger, long-term memory, handoff summaries for active projects, and the installed-skill list with versions or sources. Export to a place that survives the chat — a file the user can download, a synced folder, a repository.
+2. **Sanitize before export.** Backups never contain passwords, API keys, verification codes, card details, or session cookies. If a handoff or memory note somehow contains one, strip it and tell the user to rotate that credential.
+3. **Verify the backup opens.** A backup is only real when it has been opened and read back: check the files are complete, the ledger parses, the summaries are legible. "Backed up" without a read-back check is a claim, not a backup.
+4. **Revival order on a new account or machine:** restore the ledger first, then long-term memory, then recreate side chats project by project from their handoff packages — active projects only; done and stale lines stay as ledger records without chats. Each recreated chat restates its state before acting, same as after a rotation.
+5. **Keep one known-good copy.** Do not overwrite the last verified backup with an unverified one. Date each export so a bad week can be rolled back instead of restored.
+
 ## Privacy and safety
 
 - Put only what the project needs into the handoff summary. Never copy passwords, API keys, verification codes, card details, or unrelated private information into a summary, a new chat, or a shared file.
@@ -131,15 +195,18 @@ Splitting projects into side chats delays degradation; it does not stop it. A lo
 
 Fall back to the same idea with what exists: start a new conversation, paste the handoff summary as the first message, and keep a project file (for example `PROJECT.md`) updated with goal, decisions, done, and next steps. Tell the user plainly that this is the fallback, not a real side chat.
 
-## Reply quality inside every chat
+## Degradation self-check before every reply
 
-The point of splitting chats is better answers, so also:
+Splitting chats prevents most degradation; this checklist catches the rest. Before sending a reply — especially a status report or a result summary — check for these symptoms:
 
-- Do not answer with thin, rushed one-liners when the user needs substance.
-- If the user's meaning is already clear, act on it instead of asking a redundant question.
-- For status questions, check the current state; do not present an old result as if it were just checked.
-- Report with evidence: what was checked, what was done, what the result was, and what is still waiting.
-- Before acting, restate the target in one line when there is any chance of aiming at the wrong thing.
+- **Re-asking a settled question.** The decision is in the handoff, the ledger, or memory. Look it up instead of asking again.
+- **Old result dressed as fresh.** A status answer must come from a check done now, or be labeled with when it was last checked. Never present an hour-old patrol result as if just verified.
+- **Asking when the meaning is already clear.** If the user's short message obviously means one thing, act on it. A redundant clarifying question reads as not listening.
+- **Thin, rushed one-liners.** When the user needs substance, a one-line brush-off is degradation, whatever the context usage says. Report what was checked, what was done, the evidence, and what is still waiting.
+- **Aiming at the wrong target.** Similar names, several projects, "that one" — restate the target in one line before acting when there is any chance of aiming wrong.
+- **Claims without evidence.** "Done", "sent", "no new comments" each need their proof: the file, the recipient and content, the scope actually checked. If a check failed or came back empty because a page did not load, say that and switch method — an empty result from a broken check is not "nothing there".
+
+If any symptom hits, fix it before replying: verify now, add the evidence, or do the lookup. When the user says the assistant feels dumber, do not push the diagnosis back on them ("where exactly?"). Review the recent replies yourself, name the concrete misses, state the fix, and apply it. The user reporting degradation is a symptom to act on, not a debate to win.
 
 ## Examples
 
