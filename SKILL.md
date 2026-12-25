@@ -62,6 +62,28 @@ The best experience for many users: they keep talking in the main chat, and the 
 
 Honest limit to state when relevant: routing does not erase the main chat's own history, so the main chat still grows — just much more slowly, because it holds instructions and summaries instead of full project discussions. Keep main-chat replies short receipts and summaries to preserve that benefit. If the main chat itself gets long and degraded, summarize open projects from the registry and continue in a fresh main conversation where the platform allows it.
 
+## The ledger: one line per project, single source of truth
+
+The registry is not just an anti-duplicate list. Upgrade it into a ledger — the one authoritative record of every project's state, so status never has to be reconstructed from chat memory.
+
+1. **One line per project** in a durable place the assistant can always read (long-term memory, a `LEDGER.md` / project index file, or a tracker). Each line holds: project name, side chat title/id, status (active / waiting on user / done / stale), one-line current state, next step, key files or links, and the chat's compression count (see rotation below).
+2. **The ledger outranks recollection.** When a report, a summary, or the assistant's memory disagrees with the ledger, trust the ledger — then verify against the actual files or state and correct whichever is wrong. Never report a status from memory alone when the ledger says otherwise.
+3. **Update the line at every state change**, not in batches later: project opened, milestone reached, blocked, waiting on the user, decision made, chat rotated, project finished. A finished step that never reaches the ledger will be re-asked or re-done.
+4. **Acceptance reads evidence, not self-report.** Marking a line "done" requires something checkable — a file, a link, a verified page state, a delivered result. "I did it" without evidence stays "in progress" until verified.
+5. **Done and stale projects stay in the ledger as archived lines.** They prevent duplicate work (re-publishing, re-registering, re-asking) long after their chats are archived. Never delete a line just because the project ended; mark it done with the outcome.
+6. **The main chat reads the ledger to answer status questions.** "How is everything going?" is answered from ledger lines, not by scanning chats. If a line looks out of date, say so and verify before reporting.
+7. **Keep lines short.** One line is a state, not a diary. Detail lives in the project chat and its files; the ledger points to them.
+
+Example ledger:
+
+```markdown
+| 项目 | 旁聊 | 状态 | 当前状态 | 下一步 | 关键文件 | 压缩 |
+|---|---|---|---|---|---|---|
+| 猫咪唱歌视频 | 《晚安》猫视频 | 等用户 | 音频 v11 待审 | 用户确认后生成一版 | your_files/wanan/ | 2 |
+| 评论巡查 | （主聊/定时） | 进行中 | 每 2 小时一轮 | 照常巡查 | topics/douyin.md | — |
+| 圣诞三轮车视频 | — | 已完结 | 已发布双平台，勿重复发 | 无 | your_files/christmas/ | — |
+```
+
 ## Handoff summary template
 
 ```markdown
@@ -85,9 +107,19 @@ Quote the user's own words for goals and limits, and mark anything the assistant
 - When a project reaches a milestone or finishes, write the conclusion into long-term memory or the project's space/app, and give the user a short summary. Do not let the only record live inside one chat.
 - When a project is done, suggest archiving its side chat. Archive only with the user's agreement; never delete a project chat on your own.
 
-## When a side chat itself gets long
+## Compression rotation: replace the chat before it degrades
 
-A side chat used for everything becomes a second main chat. When a project chat starts repeating, mixing topics, or losing decisions, write a fresh handoff summary (goal, decided, done, next, file locations) and open a new side chat with it, then tell the user in one line. The same applies when context usage is high if the platform reports it.
+Splitting projects into side chats delays degradation; it does not stop it. A long-running project chat accumulates history until the platform compresses it into a summary. Each compression keeps conclusions but erodes nuance — the user's exact corrections, rejected routes, and "this part is not urgent" qualifiers disappear first, and the assistant's judgment drifts conservative, rushed, or repetitive. Rotate the chat on a schedule instead of waiting for visible decay.
+
+1. **Count compressions per chat** and record the count in the ledger line. If the platform does not expose a compression count, estimate from context usage, conversation length, or visible summary/compaction notices — and say it is an estimate. Never present a guessed count as measured.
+2. **Two thresholds (experience defaults, tune to feel):**
+   - **5 compressions — warning.** Tell the user in one line, prepare the handoff package (below), and stop assigning new long tasks to this chat. Finish the current step here; do not start the next phase here.
+   - **8 compressions — hard line.** At the next task breakpoint, open a fresh side chat, seed it with the handoff package, and continue there. Do not push past the hard line just because "it still seems fine" — by the time decay is obvious, nuance is already gone.
+3. **The handoff package carries five things only**: current state, decided conclusions (with file locations), next step, this project's specific rules, and what is waiting on the user. Do not carry old arguments, overturned proposals, or the full transcript — importing the whole history defeats the rotation. Quote the user's limits verbatim as in the handoff template.
+4. **The new chat restates before it acts.** Its first move is a short restatement of state, decisions, and next step, so the user (or the main chat) can spot a bad handoff in one glance. Then continue the project.
+5. **Archive the old chat, reset the count.** Suggest archiving; archive with the user's agreement, never delete. Update the ledger line with the new chat and compression count 0.
+6. **Rotate early on symptoms, whatever the count**: the assistant re-asks settled questions, mixes in another project's details, answers thinly, or the user says it feels dumber. Symptoms outrank the schedule.
+7. **The main chat rotates too.** Router mode slows its growth but does not stop it. When the main chat hits the same thresholds, summarize open projects from the ledger, continue in a fresh main conversation where the platform allows, and keep the ledger as the bridge. The ledger is what makes rotation safe: state lives in the ledger, not in any chat's memory.
 
 ## Privacy and safety
 
